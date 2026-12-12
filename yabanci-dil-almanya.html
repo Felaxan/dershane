@@ -34,14 +34,14 @@
         <div class="header-upper">
           <div class="header-search">
             <input type="search" id="headerSearchInput" class="header-search__input" placeholder="Dil, sertifika veya sınav ara..." autocomplete="off" />
-            <button type="button" class="header-search__btn">🔍</button>
+            <button type="button" class="header-search__btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
             <div id="headerSearchResults" class="search-results"></div>
           </div>
           <a href="tel:03124175600" class="header-call">
-            <span class="header-call__icon">📞</span>
+            <span class="header-call__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
             <span class="header-call__meta"><small>DİL &amp; KARİYER HATTI</small><strong>0312 417 56 00</strong></span>
           </a>
-          <button type="button" class="btn btn--navy" data-open-modal data-program="Ücretsiz Dil Seviye Tespit Sınavı">Seviye Tespit Al</button>
+          <button type="button" class="btn btn--navy" data-open-modal data-program="Ücretsiz Dil Seviye Tespit Sınavı">Seviye tespiti</button>
           <button type="button" class="mobile-toggle" data-open-drawer>☰</button>
         </div>
         <nav class="header-nav">
@@ -60,40 +60,36 @@
     <section class="page-hero">
       <div class="wrap">
         <div class="breadcrumb"><a href="index.html">Ana Sayfa</a> / <span>Yabancı Dil Kursları, Almanya Kariyer &amp; Uluslararası Sınavlar</span></div>
-        <h1>5 Yabancı Dilde Uzman Eğitim &amp; Avrupa Kariyer Köprüsü</h1>
-        <p>Adındaki “Lisan” vizyonunu MEB ve Avrupa Ortak Dil Çerçevesi (CEFR) standartlarıyla birleştiren kurumumuzda konuşma odaklı dil kursları, Almanya mesleki denklik ve SAT/YÖS hazırlığı.</p>
+        <h1>Kızılay’da yabancı dil ve sınav hazırlığı</h1>
+        <p>Beş dilde konuşma dersleri, uluslararası sınavlara hazırlık ve Almanya’da çalışmak isteyenler için mesleki Almanca.</p>
       </div>
     </section>
 
     <section id="dil-kurslari" class="sec sec--white">
       <div class="wrap">
-        <span class="eyebrow">MEB &amp; CEFR UYUMLU BUTİK SINIFLAR</span>
-        <h2 class="sec-title">Ankara Kızılay Yabancı Dil Kurslarımız</h2>
+        <h2 class="sec-title">Dil kursları</h2>
         <div class="programs-grid" style="margin-top:26px;">
           <article class="prog-card">
             <div class="prog-card__body">
-              <div class="prog-card__eyebrow">A1 – C1 · AKADEMİK &amp; KONUŞMA</div>
-              <h3 class="prog-card__title">İngilizce &amp; YDT / YDS Hazırlık</h3>
-              <p class="prog-card__desc">Genel İngilizce konuşma pratiği, iş İngilizcesi ve üniversite adayları için TYT + YDT tek paket dil hazırlık grupları.</p>
-              <button type="button" class="btn btn--navy" data-open-modal data-program="İngilizce & YDT Kursu">Seviye Tespit Randevusu</button>
+              <h3 class="prog-card__title">İngilizce, YDT ve YDS</h3>
+              <p class="prog-card__desc">A1–C1 seviyelerinde konuşma ve iş İngilizcesi dersleri veriyoruz. Üniversite adayları TYT ve YDT’ye birlikte hazırlanabilir.</p>
+              <button type="button" class="btn btn--navy" data-open-modal data-program="İngilizce & YDT Kursu">Seviye tespiti iste</button>
             </div>
           </article>
 
           <article class="prog-card">
             <div class="prog-card__body">
-              <div class="prog-card__eyebrow">GOETHE · TELC · ÖSD ODAKLI</div>
               <h3 class="prog-card__title">Almanca Dil Kursu (A1 – C1)</h3>
-              <p class="prog-card__desc">Aile birleşimi, Almanya üniversite kabulü ve sağlık/mühendislik kariyeri için hızlandırılmış butik Almanca sınıfları.</p>
-              <button type="button" class="btn btn--navy" data-open-modal data-program="Almanca Dil Kursu (A1-C1)">Almanca Grup Bilgisi Al</button>
+              <p class="prog-card__desc">Aile birleşimi, üniversite başvuruları ve mesleki dil için Almanca dersleri. Goethe, telc ve ÖSD sınavlarına hazırlık.</p>
+              <button type="button" class="btn btn--navy" data-open-modal data-program="Almanca Dil Kursu (A1-C1)">Ders saatlerini sor</button>
             </div>
           </article>
 
           <article class="prog-card">
             <div class="prog-card__body">
-              <div class="prog-card__eyebrow">UZMAN DİL EĞİTMENLERİ</div>
               <h3 class="prog-card__title">Rusça · İspanyolca · Arapça</h3>
-              <p class="prog-card__desc">Dış ticaret, diplomasi, akademik araştırma ve kişisel gelişim hedeflerine uygun 6–10 kişilik veya birebir özel dil programları.</p>
-              <button type="button" class="btn btn--outline" data-open-modal data-program="Rusça / İspanyolca / Arapça Kursu">Program Detayı Al</button>
+              <p class="prog-card__desc">İş hayatında, akademik çalışmalarda veya günlük konuşmada kullanacağınız dili birebir ya da küçük gruplarda öğrenebilirsiniz.</p>
+              <button type="button" class="btn btn--outline" data-open-modal data-program="Rusça / İspanyolca / Arapça Kursu">Dersler hakkında sor</button>
             </div>
           </article>
         </div>
@@ -101,39 +97,28 @@
     </section>
 
     <section id="almanya-kariyer" class="sec sec--dark">
-      <div class="wrap about-split">
+      <div class="wrap study-guide">
         <div>
-          <span class="eyebrow eyebrow--gold">ALMANYA KARİYER MERKEZİ</span>
-          <h2 class="sec-title sec-title--light">Almanya’da Doktorluk, Hemşirelik &amp; Ausbildung</h2>
-          <p class="sec-sub sec-sub--light" style="margin-bottom:22px;">
-            Sağlık profesyonelleri ve genç mezunlar için dil eğitiminden sertifika sınavına (Goethe / TELC) ve Almanya mesleki denklik/yerleşim sürecine kadar uçtan uca danışmanlık.
-          </p>
-          <div class="audience-cards">
-            <div class="aud-card" style="background:rgba(255,255,255,0.06);border-color:var(--line-dark);">
-              <div class="aud-card__num" style="color:var(--yellow);">SAĞLIK KARİYERİ</div>
-              <h3 style="color:#fff;">Doktorluk &amp; Fizyoterapistlik</h3>
-              <p style="color:rgba(255,255,255,0.75);">B2/C1 Fachsprachprüfung (Mesleki Tıp Almancası) ve Approbation denklik hazırlığı.</p>
-            </div>
-            <div class="aud-card" style="background:rgba(255,255,255,0.06);border-color:var(--line-dark);">
-              <div class="aud-card__num" style="color:var(--yellow);">MESLEKİ EĞİTİM</div>
-              <h3 style="color:#fff;">Hemşirelik &amp; Ausbildung</h3>
-              <p style="color:rgba(255,255,255,0.75);">Maaşlı mesleki eğitim (Ausbildung) ve hemşirelik kabulü için yoğun B1–B2 Almanca ve mülakat hazırlığı.</p>
-            </div>
-          </div>
+          <h2>Almanya’da çalışmak</h2>
+          <dl>
+            <dt>Doktorlar ve fizyoterapistler</dt>
+            <dd>B2 ve C1 düzeyinde mesleki Almanca dersleri veriyoruz. Doktorlar için Fachsprachprüfung sınavına ve Approbation başvurusuna hazırlık desteği sunuyoruz.</dd>
+            <dt>Hemşirelik ve Ausbildung</dt>
+            <dd>Hemşirelik ve mesleki eğitim başvuruları için B1 ve B2 düzeyinde Almanca dersleri ve mülakat hazırlığı sunuyoruz.</dd>
+          </dl>
+          <button class="guide-link" type="button" data-open-modal data-program="Mesleki Almanca">Mesleki Almanca hakkında bilgi al</button>
         </div>
-
-        <div id="sat-yos" class="analysis-card" style="color:var(--text);">
-          <div class="analysis-card__top">
-            <strong>ULUSLARARASI ÜNİVERSİTE SINAVLARI</strong>
-            <span>SAT &amp; TR-YÖS ANKARA</span>
-          </div>
-          <div class="analysis-row"><strong>Digital SAT Kursu</strong><span>SAT Math + Reading &amp; Writing</span></div>
-          <div class="analysis-row"><strong>TR-YÖS Hazırlık Kursu</strong><span>Matematik · Geometri · IQ (Genel Yetenek)</span></div>
-          <div class="analysis-row"><strong>Goethe &amp; TELC Sınav Kampı</strong><span>Okuma · Dinleme · Yazma · Konuşma Simülasyonu</span></div>
-          <div class="analysis-callout">
-            <div><small>ÜCRETSİZ ÖN DEĞERLENDİRME</small><div><strong>Hedef ülkenize göre yol haritanızı çıkaralım</strong></div></div>
-            <button type="button" class="btn btn--navy" style="padding:9px 15px;font-size:13px;" data-open-modal data-program="Almanya Kariyer / SAT & YÖS Danışmanlığı">Randevu Al</button>
-          </div>
+        <div id="sat-yos">
+          <h2>Sınavlara hazırlık</h2>
+          <dl>
+            <dt>Digital SAT</dt>
+            <dd>Matematik ile İngilizce okuma ve yazma bölümleri için soru çözümü yapıyoruz.</dd>
+            <dt>TR-YÖS</dt>
+            <dd>Matematik, geometri ve sayısal mantık sorularını adım adım inceliyoruz.</dd>
+            <dt>Goethe ve telc</dt>
+            <dd>Almanca okuma, dinleme, yazma ve konuşma bölümleri için deneme sınavları yapıyoruz.</dd>
+          </dl>
+          <button class="guide-link" type="button" data-open-modal data-program="Sınav için ücretsiz ön görüşme">Ücretsiz ön görüşme iste</button>
         </div>
       </div>
     </section>
@@ -157,7 +142,7 @@
     <div class="modal-card">
       <button type="button" class="modal-close" data-close-modal>✕</button>
       <span class="eyebrow">YABANCI DİL &amp; ALMANYA KARİYER</span>
-      <h3 style="margin:0 0 8px;font-size:22px;font-weight:800;color:var(--ink);">Ücretsiz Seviye Tespit &amp; Bilgi</h3>
+      <h3 style="margin:0 0 8px;font-size:22px;font-weight:800;color:var(--ink);">Hangi programla ilgileniyorsunuz?</h3>
       <form data-lead-form>
         <div style="display:flex;flex-direction:column;gap:12px;">
           <input name="name" type="text" class="light-input" placeholder="Adınız Soyadınız *" required />
@@ -167,7 +152,11 @@
             <option value="İngilizce & YDT Kursu">İngilizce &amp; YDT Kursu</option>
             <option value="Almanca Dil Kursu (A1-C1)">Almanca Dil Kursu (A1–C1)</option>
             <option value="Rusça / İspanyolca / Arapça Kursu">Rusça / İspanyolca / Arapça Kursu</option>
-            <option value="Almanya Kariyer / SAT & YÖS Danışmanlığı">Almanya Kariyer / SAT &amp; YÖS</option>
+            <option>Mesleki Almanca</option>
+            <option>Sınav için ücretsiz ön görüşme</option>
+            <option>Digital SAT</option>
+            <option>TR-YÖS</option>
+            <option>Goethe ve telc</option>
           </select>
           <button type="submit" class="btn btn--navy" style="width:100%;">Mesajı hazırla →</button>
         </div>
