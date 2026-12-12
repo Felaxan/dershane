@@ -2405,3 +2405,51 @@ html { scroll-padding-top: 9rem; }
   .intro-routes a:is(:hover,:focus-visible) span { translate: 3px -3px; }
   .section-entered, .audience-panel.is-active { animation: rise-into-view .46s ease-out; }
 }
+
+/* Interior pages use the same ink rule as the opening spread. */
+.page-hero h1::after {
+  content: "";
+  display: block;
+  margin-top: 16px;
+  width: 54px;
+  height: 3px;
+  background: var(--orange);
+  transform-origin: left;
+}
+@keyframes drawer-arrives {
+  from { transform: translateX(36px); opacity: .55; }
+  to { transform: none; opacity: 1; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root) { animation-duration: .18s; }
+  .page-hero .breadcrumb, .page-hero h1, .page-hero p {
+    animation: rise-into-view .48s cubic-bezier(.2,.8,.3,1) backwards;
+  }
+  .page-hero h1 { animation-delay: 55ms; }
+  .page-hero h1::after { animation: pencil-stroke .45s .13s ease-out backwards; }
+  .page-hero p { animation-delay: .11s; }
+  :is(.prog-card,.place-box,.kpi-cell,.contact-row).section-entered {
+    animation-fill-mode: backwards;
+  }
+  :is(.prog-card,.place-box,.kpi-cell,.contact-row).section-entered:nth-child(3n+2) {
+    animation-delay: 45ms;
+  }
+  :is(.prog-card,.place-box,.kpi-cell,.contact-row).section-entered:nth-child(3n) {
+    animation-delay: 90ms;
+  }
+  .mobile-drawer.is-open .mobile-drawer__panel {
+    animation: drawer-arrives .24s cubic-bezier(.2,.85,.3,1);
+  }
+  .form-feedback.is-visible, .faq-item.is-open .faq-a, .search-results.is-open {
+    animation: rise-into-view .19s ease-out;
+  }
+  .portrait-track { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

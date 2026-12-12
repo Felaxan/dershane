@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  if ("IntersectionObserver" in window) {
     const sectionObserver = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
@@ -13,7 +13,12 @@
         sectionObserver.unobserve(entry.target);
       }
     }, { threshold: 0.15 });
-    document.querySelectorAll(".sec-head").forEach(heading => sectionObserver.observe(heading));
+    const revealTargets = [
+      ".sec-head", ".sec > .wrap > .sec-title", ".prog-card", ".place-box",
+      ".kpi-cell", ".analysis-card", ".contact-row", ".contact-form-card",
+      ".step-row", ".short-card", "#kampus .programs-grid > *"
+    ];
+    document.querySelectorAll(revealTargets.join(", ")).forEach(element => sectionObserver.observe(element));
   }
   // 1. Sticky Header Elevation
   const header = document.querySelector(".site-header");
@@ -107,12 +112,12 @@
 
     if (heroPrev) {
       heroPrev.addEventListener("click", () => {
-        portraitTrack.scrollBy({ left: -getStepWidth(), behavior: "smooth" });
+        portraitTrack.scrollBy({ left: -getStepWidth() });
       });
     }
     if (heroNext) {
       heroNext.addEventListener("click", () => {
-        portraitTrack.scrollBy({ left: getStepWidth(), behavior: "smooth" });
+        portraitTrack.scrollBy({ left: getStepWidth() });
       });
     }
 
@@ -120,7 +125,7 @@
       dot.addEventListener("click", () => {
         const maxScroll = portraitTrack.scrollWidth - portraitTrack.clientWidth;
         const target = barDots.length > 1 ? (maxScroll / (barDots.length - 1)) * idx : 0;
-        portraitTrack.scrollTo({ left: target, behavior: "smooth" });
+        portraitTrack.scrollTo({ left: target });
       });
     });
 
