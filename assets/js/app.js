@@ -203,22 +203,27 @@
     });
   }
 
-  // 9. Lead & Contact Forms Submission Handler (Instant Feedback + Optional WhatsApp Fast-Track)
+  // Prepare a message for the visitor to review and send in WhatsApp.
   document.querySelectorAll("[data-lead-form]").forEach(form => {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = (form.querySelector("[name='name']")?.value || "").trim();
-      const phone = (form.querySelector("[name='phone']")?.value || "").trim();
-      const program = (form.querySelector("[name='program']")?.value || "Genel Bilgi").trim();
-      const feedback = form.querySelector(".form-feedback") || form.parentElement.querySelector(".form-feedback");
-
-      const msg = `Merhaba Ankara Lisan Fen Akademi, web sitenizden bilgi talebi gönderiyorum.%0AAd Soyad: ${encodeURIComponent(name)}%0ATelefon: ${encodeURIComponent(phone)}%0AProgram: ${encodeURIComponent(program)}`;
-
-      if (feedback) {
-        feedback.innerHTML = `Teşekkürler <strong>${name || "Değerli Velimiz/Öğrencimiz"}</strong>! Talebiniz Kızılay Merkez Eğitim Danışmanımıza iletildi. Dilerseniz beklemeden <a href="https://wa.me/905550592906?text=${msg}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:800;">WhatsApp Bilgi Hattımızdan</a> anında görüşebilirsiniz.`;
-        feedback.classList.add("is-visible");
+    const feedback = form.querySelector(".form-feedback");
+    form.addEventListener("input", () => feedback.classList.remove("is-visible"));
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const fields = new FormData(form);
+      const lines = ["Merhaba, eğitim programlarınız hakkında bilgi almak istiyorum."];
+      const labels = { name: "Ad soyad", phone: "Telefon", role: "Başvuran", program: "Program", message: "Mesaj" };
+      for (const [key, label] of Object.entries(labels)) {
+        const value = fields.get(key)?.trim();
+        if (value) lines.push(label + ": " + value);
       }
-      form.reset();
+      const link = document.createElement("a");
+      link.href = "https://wa.me/905550592906?text=" + encodeURIComponent(lines.join("\n"));
+      link.textContent = "WhatsApp’ta aç ve gönder →";
+      link.target = "_blank";
+      link.rel = "noopener";
+      feedback.replaceChildren("Mesajınız hazır. ", link);
+      feedback.classList.add("is-visible");
+      link.focus();
     });
   });
 })();
