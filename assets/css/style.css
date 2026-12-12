@@ -2343,3 +2343,65 @@ html { scroll-padding-top: 9rem; }
   .header-nav { display: none; }
   .mobile-toggle { display: inline-flex; }
 }
+
+/* A two-line typeset entrance, a pencil stroke and a campus print settling on paper. */
+.title-line {
+  display: block;
+  overflow: clip;
+  padding: .08em 0 .14em;
+  margin: -.08em 0 -.14em;
+}
+.title-line > * { display: inline-block; }
+.title-line em { position: relative; }
+.title-line em::after {
+  content: "";
+  position: absolute;
+  inset: auto 1% -.075em 3%;
+  height: .065em;
+  background: #c59a52;
+  clip-path: polygon(0 66%, 28% 20%, 65% 5%, 96% 27%, 100% 48%, 67% 47%, 22% 77%, 2% 100%);
+  transform-origin: left;
+}
+.intro-photo { position: relative; }
+.intro-photo::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -9px;
+  left: calc(50% - 36px);
+  width: 72px;
+  height: 22px;
+  background: rgba(220, 198, 151, .8);
+  transform: rotate(-5deg);
+  clip-path: polygon(1% 4%, 99% 0, 97% 29%, 100% 45%, 97% 67%, 99% 98%, 0 100%, 2% 66%, 0 48%, 3% 25%);
+  pointer-events: none;
+}
+@keyframes typeset-line {
+  from { transform: translateY(105%) rotate(1.5deg); }
+  to { transform: none; }
+}
+@keyframes pencil-stroke {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes place-print {
+  from { opacity: 0; transform: translate(12px, 20px) rotate(-3deg) scale(.97); }
+  to { opacity: 1; transform: rotate(1.3deg); }
+}
+@keyframes rise-into-view {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .title-line > * { animation: typeset-line .74s cubic-bezier(.16,1,.3,1) backwards; }
+  .title-line em { animation-delay: .13s; }
+  .title-line em::after { animation: pencil-stroke .52s .56s ease-out backwards; }
+  .intro-photo { animation: place-print .88s .08s cubic-bezier(.2,.85,.22,1) backwards; }
+  .intro-copy > p:not(.intro-kicker), .intro-actions { animation: rise-into-view .5s .18s ease-out backwards; }
+  .intro-routes a { animation: rise-into-view .48s .23s ease-out backwards; }
+  .intro-routes a:nth-child(2) { animation-delay: .30s; }
+  .intro-routes a:nth-child(3) { animation-delay: .37s; }
+  .intro-routes a span { transition: translate .22s ease-out; }
+  .intro-routes a:is(:hover,:focus-visible) span { translate: 3px -3px; }
+  .section-entered, .audience-panel.is-active { animation: rise-into-view .46s ease-out; }
+}

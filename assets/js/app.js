@@ -5,6 +5,16 @@
 (function () {
   "use strict";
 
+  if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    const sectionObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("section-entered");
+        sectionObserver.unobserve(entry.target);
+      }
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".sec-head").forEach(heading => sectionObserver.observe(heading));
+  }
   // 1. Sticky Header Elevation
   const header = document.querySelector(".site-header");
   if (header) {
